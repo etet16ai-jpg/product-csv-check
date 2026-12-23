@@ -1,0 +1,39 @@
+name: Product CSV Check
+description: Check product CSV files for duplicate SKUs, bad prices, invalid barcodes and missing fields.
+author: SiteFlys
+inputs:
+  files:
+    description: CSV file paths, one per line. Use * within a file name to match several files.
+    required: true
+  required:
+    description: Comma-separated columns that must exist and have a value in every row.
+    default: ''
+  unique:
+    description: Comma-separated columns whose values may not repeat inside a file.
+    default: ''
+  price:
+    description: Comma-separated columns that must hold a plain number of zero or more, such as 12.50.
+    default: ''
+  barcode:
+    description: Comma-separated columns checked as GTIN-8, UPC-A, EAN-13 or GTIN-14, including the check digit.
+    default: ''
+  delimiter:
+    description: Field delimiter. Leave empty to detect comma, semicolon or tab. Use "tab" for a tab.
+    default: ''
+  max-annotations:
+    description: Highest number of problems shown as annotations. All problems are counted.
+    default: '50'
+  fail-on-problems:
+    description: Set to false to report problems without failing the step.
+    default: 'true'
+outputs:
+  problems:
+    description: Number of problems found.
+  rows:
+    description: Number of data rows checked.
+runs:
+  using: node24
+  main: index.js
+branding:
+  icon: check-square
+  color: blue
