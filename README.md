@@ -15,7 +15,7 @@ jobs:
   products:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: etet16ai-jpg/product-csv-check@v1
         with:
           files: data/*.csv
@@ -52,6 +52,6 @@ Outputs: `problems` and `rows`.
 
 ## Development
 
-Run the tests with `node --test test/`. The code was developed with AI assistance and is covered by automated tests.
+Run the tests with `node --test`. The code was developed with AI assistance and is covered by automated tests.
 
 Provided as is under the MIT License. Made by [SiteFlys](https://siteflys.com/store/hub.html?utm_source=github), which also makes spreadsheet templates and offline tools for online sellers.
